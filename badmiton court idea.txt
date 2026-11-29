@@ -1,0 +1,37 @@
+The complete System ill be 30k
+It includes all the modules we discussed 
+* Admin portal 
+* Parents portal 
+* Tournament system 
+* Attendance system 
+* Payment System 
+And any future possibilities that I might add on 
+
+We are going for free Hosting for now , and paid later 
+
+
+Advance payment of 15k is received with thanks 
+Balance payment in next month 1st week 
+
+
+Thanking You
+
+
+My client has a requirement he want us to create a custom software for his badminton court 
+semi automated digital process 
+note : implement attendance saas into this (QR based attendance system)
+- admin dashboard (needs login)
+	- enroll students
+	- mark attendance 
+	- collect fees
+	- commence tournament(solo / duo)
+		- collect tournament fees(register participants ) 
+		- allocate teams
+	- report for fees defaulters (3 days before the renewal)
+	- clickable button along side report , which has a WhatsApp msg reminder 
+note: tournament members can be both from the acamedy and outside 
+
+- parent portal (open portal)
+	- view students attendance 
+	- view tournament info
+	- WA contact clickable button 
