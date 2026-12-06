@@ -88,6 +88,7 @@ export default async function AdminFeesPage() {
         regNo: p.student.regNo,
         amount: p.amount,
         paymentMode: p.paymentMode,
+        collectedByName: p.collectedByName,
         paidAt: p.paidAt.toISOString(),
         validUntil: p.validUntil.toISOString(),
       }))}

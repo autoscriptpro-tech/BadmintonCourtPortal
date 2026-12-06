@@ -394,7 +394,7 @@ export function TournamentDetailClient({
       <div className="no-print">
         <Link
           href="/admin/tournaments"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-orange-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Tournaments
@@ -403,31 +403,31 @@ export function TournamentDetailClient({
         <div className="mt-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="text-2xl font-bold text-white">
                 {tournament.title}
               </h1>
-              <span className="rounded-lg bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-orange-400">
+              <span className="rounded-lg bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-orange-400 ring-1 ring-zinc-700">
                 {tournament.format}
               </span>
               {!isCompleted && (
                 <button
                   type="button"
                   onClick={() => setEditingTournament(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-zinc-200 hover:bg-zinc-800"
                 >
-                  <Pencil className="h-3 w-3 text-orange-600" />
+                  <Pencil className="h-3 w-3 text-orange-400" />
                   Edit Info
                 </button>
               )}
             </div>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-zinc-400">
               Start: {formatDate(tournament.startDate)} • Entry Fee: ₹
               {tournament.entryFee}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase text-slate-500">
+            <span className="text-xs font-semibold uppercase text-zinc-400">
               Status:
             </span>
             {(["UPCOMING", "ONGOING", "COMPLETED"] as const).map((status) => (
@@ -2074,11 +2074,11 @@ export function TournamentDetailClient({
             </div>
 
             <div className="overflow-hidden rounded-2xl border-2 border-orange-600 bg-white text-center">
-              <div className="flex items-center justify-center gap-2 bg-zinc-950 px-4 py-3">
+              <div className="flex items-center justify-center gap-2 bg-[#12306b] px-4 py-3">
                 <img
-                  src="/logo.png"
+                  src="/logo.jpeg"
                   alt="Mount Carmel Badminton"
-                  className="h-7 w-auto object-contain"
+                  className="h-7 w-11 rounded-md object-cover"
                 />
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
                   {tournament.title}

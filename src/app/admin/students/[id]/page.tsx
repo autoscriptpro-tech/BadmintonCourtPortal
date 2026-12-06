@@ -59,12 +59,19 @@ export default async function StudentProfilePage({
     }
   }
 
+  const openTodayLog = student.attendanceLogs.find(
+    (log) =>
+      log.scannedAt >= startOfToday &&
+      log.scanStatus === "SUCCESS" &&
+      log.checkOutAt === null
+  );
+
   return (
     <div className="space-y-6">
       <div>
         <Link
           href="/admin/students"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-600"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-orange-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Students
@@ -102,6 +109,15 @@ export default async function StudentProfilePage({
                 }`}
               >
                 {student.isActive ? "Active" : "Inactive"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  openTodayLog
+                    ? "bg-orange-100 text-orange-800"
+                    : "bg-slate-100 text-slate-600"
+                }`}
+              >
+                {openTodayLog ? "Inside Court" : "Outside Court"}
               </span>
             </div>
 

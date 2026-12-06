@@ -17,28 +17,34 @@ export async function loginAdmin(
   _prevState: LoginState,
   formData: FormData
 ): Promise<LoginState> {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const identifier = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const nextPath = String(formData.get("next") ?? "/admin");
 
-  if (!email || !password) {
-    return { error: "Please enter both email and password." };
+  if (!identifier || !password) {
+    return { error: "Please enter both email/username and password." };
   }
 
-  const admin = await prisma.admin.findUnique({ where: { email } });
+  const admin = await prisma.admin.findFirst({
+    where: {
+      OR: [{ email: identifier }, { username: identifier }],
+    },
+  });
+
   if (!admin) {
-    return { error: "Invalid email or password." };
+    return { error: "Invalid credentials." };
   }
 
   const isValid = await bcrypt.compare(password, admin.password);
   if (!isValid) {
-    return { error: "Invalid email or password." };
+    return { error: "Invalid credentials." };
   }
 
   const token = await signAdminToken({
     sub: admin.id,
     email: admin.email,
     name: admin.name,
+    role: admin.role === "INCHARGE" ? "INCHARGE" : "ADMIN",
   });
 
   await setAdminSessionCookie(token);

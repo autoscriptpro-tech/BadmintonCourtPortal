@@ -19,6 +19,7 @@ import {
   getEndOfDay,
   getStartOfDay,
 } from "@/lib/utils";
+import { StudentCheckOutButton } from "@/components/StudentCheckOutButton";
 
 export const dynamic = "force-dynamic";
 
@@ -90,10 +91,26 @@ export default async function AdminDashboardPage() {
         scanStatus: "SUCCESS",
         checkOutAt: null,
       },
-      select: { studentId: true },
-      distinct: ["studentId"],
+      orderBy: { scannedAt: "desc" },
+      include: {
+        student: {
+          select: {
+            id: true,
+            regNo: true,
+            fullName: true,
+            parentPhone: true,
+          },
+        },
+      },
     }),
   ]);
+
+  const seenInCourt = new Set<string>();
+  const activeInCourt = insideCourtLogs.filter((l) => {
+    if (seenInCourt.has(l.student.id)) return false;
+    seenInCourt.add(l.student.id);
+    return true;
+  });
 
   let todayRevenue = 0;
   let monthRevenue = 0;
@@ -119,7 +136,7 @@ export default async function AdminDashboardPage() {
   const cards = [
     {
       title: "Inside Court Now",
-      value: insideCourtLogs.length,
+      value: activeInCourt.length,
       href: "/admin/scanner",
       icon: Users,
       accent: "bg-emerald-100 text-emerald-700",
@@ -158,10 +175,10 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-white">
             Dashboard Overview
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-blue-200/80">
             Real-time snapshot of attendance, fee collection reports, pending
             payments, and tournaments.
           </p>
@@ -212,6 +229,60 @@ export default async function AdminDashboardPage() {
             </Link>
           );
         })}
+      </div>
+
+      {/* Students Currently Inside Court */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <h2 className="text-base font-bold text-slate-900">
+              Students Currently Inside Court ({activeInCourt.length})
+            </h2>
+          </div>
+          <Link
+            href="/admin/scanner"
+            className="text-xs font-semibold text-orange-600 hover:underline"
+          >
+            Open Scanner →
+          </Link>
+        </div>
+
+        {activeInCourt.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-sm text-slate-500">
+            No students currently inside the court.
+          </p>
+        ) : (
+          <div className="divide-y divide-slate-100">
+            {activeInCourt.map((log) => (
+              <div
+                key={log.id}
+                className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Link
+                    href={`/admin/students/${log.student.id}`}
+                    className="font-semibold text-slate-900 hover:text-orange-600"
+                  >
+                    {log.student.fullName}
+                  </Link>
+                  <span className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-xs font-bold text-orange-400">
+                    {log.student.regNo}
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    {log.student.parentPhone}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-medium text-emerald-700">
+                    In: {formatDateTime(log.scannedAt)}
+                  </span>
+                  <StudentCheckOutButton logId={log.id} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Fee Collection Reports & Pending Payments */}

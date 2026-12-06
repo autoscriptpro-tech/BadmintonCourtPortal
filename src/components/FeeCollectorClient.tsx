@@ -20,6 +20,7 @@ export interface FeePaymentRow {
   regNo: string;
   amount: number;
   paymentMode: string;
+  collectedByName: string | null;
   paidAt: string;
   validUntil: string;
 }
@@ -111,10 +112,10 @@ export function FeeCollectorClient({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-white">
           Fee Collection &amp; Reports
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-blue-200/80">
           Record academy &amp; tournament fees (Cash/UPI) and track collection
           totals.
         </p>
@@ -321,6 +322,7 @@ export function FeeCollectorClient({
                     <th className="pb-2.5 pr-3">Student</th>
                     <th className="pb-2.5 pr-3">Amount</th>
                     <th className="pb-2.5 pr-3">Mode</th>
+                    <th className="pb-2.5 pr-3">Collected By</th>
                     <th className="pb-2.5 pr-3">New Validity</th>
                     <th className="pb-2.5">Paid On</th>
                   </tr>
@@ -343,6 +345,9 @@ export function FeeCollectorClient({
                         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                           {p.paymentMode}
                         </span>
+                      </td>
+                      <td className="py-2.5 pr-3 text-xs font-medium text-slate-600">
+                        {p.collectedByName || "Admin"}
                       </td>
                       <td className="py-2.5 pr-3 text-slate-700">
                         {formatDate(p.validUntil)}

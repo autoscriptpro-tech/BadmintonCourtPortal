@@ -150,10 +150,10 @@ export function StudentsManager({
     <div className="space-y-5">
       <div className="no-print flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-white">
             Student Enrollment &amp; QR IDs
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-blue-200/80">
             Manage student profiles, photos, emails, court time, and QR ID cards.
           </p>
         </div>
@@ -557,11 +557,11 @@ export function StudentsManager({
 
             {/* Card Content */}
             <div className="overflow-hidden rounded-2xl border-2 border-orange-600 bg-white text-center">
-              <div className="flex items-center justify-center gap-2 bg-zinc-950 px-4 py-3">
+              <div className="flex items-center justify-center gap-2 bg-[#12306b] px-4 py-3">
                 <img
-                  src="/logo.png"
+                  src="/logo.jpeg"
                   alt="Mount Carmel Badminton"
-                  className="h-8 w-auto object-contain"
+                  className="h-8 w-12 rounded-md object-cover"
                 />
                 <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
                   Mount Carmel Badminton

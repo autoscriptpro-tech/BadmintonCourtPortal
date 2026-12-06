@@ -25,10 +25,10 @@ export default async function AdminDefaultersPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-white">
             Fee Defaulters &amp; Upcoming Renewals
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-blue-200/80">
             Active students whose membership expires within the next 3 days or
             is already overdue.
           </p>

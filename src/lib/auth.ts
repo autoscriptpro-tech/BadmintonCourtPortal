@@ -7,6 +7,7 @@ export interface AdminSessionPayload {
   sub: string;
   email: string;
   name: string;
+  role: "ADMIN" | "INCHARGE";
 }
 
 function getJwtSecret(): Uint8Array {
@@ -21,7 +22,11 @@ function getJwtSecret(): Uint8Array {
 }
 
 export async function signAdminToken(payload: AdminSessionPayload): Promise<string> {
-  return new SignJWT({ email: payload.email, name: payload.name })
+  return new SignJWT({
+    email: payload.email,
+    name: payload.name,
+    role: payload.role,
+  })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(payload.sub)
     .setIssuedAt()
@@ -39,6 +44,7 @@ export async function verifyAdminToken(token: string): Promise<AdminSessionPaylo
       sub: payload.sub,
       email: payload.email,
       name: payload.name,
+      role: payload.role === "INCHARGE" ? "INCHARGE" : "ADMIN",
     };
   } catch {
     return null;
@@ -60,6 +66,14 @@ export async function requireAdmin(): Promise<AdminSessionPayload> {
   return session;
 }
 
+export async function requireFullAdmin(): Promise<AdminSessionPayload> {
+  const session = await requireAdmin();
+  if (session.role !== "ADMIN") {
+    throw new Error("Forbidden: Full Admin access required");
+  }
+  return session;
+}
+
 export async function setAdminSessionCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, token, {
@@ -67,7 +81,7 @@ export async function setAdminSessionCookie(token: string): Promise<void> {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7, // 7 days
+    maxAge: 60 * 60 * 24 * 7,
   });
 }
 

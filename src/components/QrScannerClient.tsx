@@ -125,10 +125,10 @@ export function QrScannerClient({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-white">
             QR In / Out Attendance Scanner
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-blue-200/80">
             Scan once to Check In, scan again to Check Out and record court
             time.
           </p>

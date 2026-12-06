@@ -49,10 +49,10 @@ export function TournamentsListClient({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-white">
             Tournament Manager
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-blue-200/80">
             Create SOLO or DUO tournaments, register players, and allocate
             teams.
           </p>
@@ -64,7 +64,7 @@ export function TournamentsListClient({
             setFeedback(null);
             setModalOpen(true);
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-700"
         >
           <Plus className="h-4 w-4" />
           New Tournament

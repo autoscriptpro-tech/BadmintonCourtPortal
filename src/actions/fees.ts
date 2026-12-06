@@ -10,7 +10,7 @@ export interface FeeActionResult {
 }
 
 export async function collectFeePayment(formData: FormData): Promise<FeeActionResult> {
-  await requireAdmin();
+  const session = await requireAdmin();
 
   const studentId = String(formData.get("studentId") ?? "");
   const amount = Number(formData.get("amount") ?? 0);
@@ -47,6 +47,7 @@ export async function collectFeePayment(formData: FormData): Promise<FeeActionRe
         studentId: student.id,
         amount: Math.round(amount),
         paymentMode,
+        collectedByName: session.name,
         validUntil: newValidUntil,
       },
     }),

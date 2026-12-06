@@ -28,17 +28,17 @@ export default function AdminLoginPage({
   const [state, formAction] = useFormState(loginAdmin, initialState);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 px-4 py-12">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-zinc-800 bg-white shadow-xl">
-        <div className="bg-zinc-900 px-7 py-6 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-transparent px-4 py-12">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-blue-900/60 bg-white shadow-xl">
+        <div className="bg-[#10295a] px-7 py-6 text-center">
           <img
-            src="/logo.png"
+            src="/logo.jpeg"
             alt="Mount Carmel Badminton"
-            className="mx-auto mb-3 h-16 w-auto object-contain"
+            className="mx-auto mb-3 h-20 w-32 rounded-xl object-cover shadow-sm ring-1 ring-white/20"
           />
           <h1 className="text-xl font-bold text-white">Admin Portal Login</h1>
-          <p className="mt-1 text-xs text-zinc-400">
-            Mount Carmel Badminton • Court &amp; Academy Management
+          <p className="mt-1 text-xs text-blue-200">
+            Mount Carmel Badminton Academy • Court Management
           </p>
         </div>
 
@@ -61,17 +61,17 @@ export default function AdminLoginPage({
                 htmlFor="email"
                 className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
               >
-                Email Address
+                Email or Username
               </label>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   id="email"
                   name="email"
-                  type="email"
+                  type="text"
                   required
-                  autoComplete="email"
-                  placeholder="admin@academy.com"
+                  autoComplete="username"
+                  placeholder="admin@academy.com or username"
                   className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-orange-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>

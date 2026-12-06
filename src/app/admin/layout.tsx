@@ -13,7 +13,11 @@ export default async function AdminLayout({
   }
 
   return (
-    <AdminShell adminName={session.name} adminEmail={session.email}>
+    <AdminShell
+      adminName={session.name}
+      adminEmail={session.email}
+      adminRole={session.role}
+    >
       {children}
     </AdminShell>
   );

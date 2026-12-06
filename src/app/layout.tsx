@@ -14,16 +14,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="relative min-h-screen bg-zinc-950 font-sans antialiased">
-        {/* Full-Screen Background Logo */}
+      <body className="relative min-h-screen bg-[#0b1f44] font-sans text-slate-900 antialiased">
+        {/* Royal Blue Theme Centered Logo Background */}
         <div
           aria-hidden="true"
-          className="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden bg-zinc-950"
+          className="no-print pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden p-8"
         >
           <img
-            src="/logo.png"
+            src="/logo.jpeg"
             alt=""
-            className="h-full w-full select-none object-cover opacity-30"
+            className="max-h-[70vh] max-w-[70vw] select-none rounded-3xl object-contain opacity-[0.15]"
           />
         </div>
         <div className="relative z-10 min-h-screen">{children}</div>

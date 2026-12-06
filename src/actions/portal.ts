@@ -11,6 +11,8 @@ export interface PublicStudentLookupResult {
     fullName: string;
     photoUrl: string | null;
     isActive: boolean;
+    isInCourt: boolean;
+    currentInTime: string | null;
     membershipValidUntil: string;
     feeStatus: "ACTIVE" | "EXPIRING_SOON" | "EXPIRED" | "INACTIVE";
     courtTime: {
@@ -95,6 +97,13 @@ export async function lookupStudentByRegNo(
     }
   }
 
+  const openTodayLog = student.attendanceLogs.find(
+    (log) =>
+      log.scannedAt >= startOfToday &&
+      log.scanStatus === "SUCCESS" &&
+      log.checkOutAt === null
+  );
+
   return {
     found: true,
     student: {
@@ -102,6 +111,8 @@ export async function lookupStudentByRegNo(
       fullName: student.fullName,
       photoUrl: student.photoUrl,
       isActive: student.isActive,
+      isInCourt: Boolean(openTodayLog),
+      currentInTime: openTodayLog ? openTodayLog.scannedAt.toISOString() : null,
       membershipValidUntil: student.membershipValidUntil.toISOString(),
       feeStatus,
       courtTime: {

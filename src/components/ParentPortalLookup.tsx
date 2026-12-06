@@ -103,7 +103,26 @@ export function ParentPortalLookup() {
               </div>
             </div>
 
-            <StatusBadge status={result.student.feeStatus} />
+            <div className="flex flex-wrap items-center gap-2">
+              {result.student.isInCourt ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-800">
+                  <span className="h-2 w-2 rounded-full bg-orange-600" />
+                  Inside Court
+                  {result.student.currentInTime &&
+                    ` (In: ${new Date(
+                      result.student.currentInTime
+                    ).toLocaleTimeString("en-IN", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })})`}
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-700">
+                  Outside Court
+                </span>
+              )}
+              <StatusBadge status={result.student.feeStatus} />
+            </div>
           </div>
 
           {/* Court Time Summary */}
