@@ -17,16 +17,19 @@ export async function saveEmailSettings(
 ): Promise<SettingsActionResult> {
   await requireFullAdmin();
 
-  const smtpHost = String(formData.get("smtpHost") ?? "").trim() || null;
+  const gmailAddress = String(formData.get("smtpUser") ?? "").trim();
+  const smtpHost =
+    String(formData.get("smtpHost") ?? "").trim() || "smtp.gmail.com";
   const smtpPort = Number(formData.get("smtpPort") ?? 587) || 587;
-  const smtpSecure =
-    formData.get("smtpSecure") === "true" ||
-    formData.get("smtpSecure") === "on";
-  const smtpUser = String(formData.get("smtpUser") ?? "").trim() || null;
-  const smtpPassInput = String(formData.get("smtpPass") ?? "").trim();
-  const fromEmail = String(formData.get("fromEmail") ?? "").trim() || null;
+  const smtpSecure = smtpPort === 465;
+  const smtpUser = gmailAddress || null;
+  const smtpPassInput = String(formData.get("smtpPass") ?? "")
+    .replace(/\s+/g, "")
+    .trim();
+  const fromEmail =
+    String(formData.get("fromEmail") ?? "").trim() || smtpUser;
   const adminNotifyEmail =
-    String(formData.get("adminNotifyEmail") ?? "").trim() || null;
+    String(formData.get("adminNotifyEmail") ?? "").trim() || smtpUser;
   const eodCheckoutHour = Math.min(
     23,
     Math.max(0, Number(formData.get("eodCheckoutHour") ?? 22))
@@ -62,20 +65,26 @@ export async function saveEmailSettings(
   });
 
   revalidatePath("/admin/settings");
-  return { success: true, message: "Email & EOD settings saved." };
+  return { success: true, message: "Gmail SMTP & EOD settings saved." };
 }
 
 export async function sendTestEmailAction(
   formData: FormData
 ): Promise<SettingsActionResult> {
   const session = await requireFullAdmin();
+  const settings = await prisma.academySettings.findUnique({
+    where: { id: "default" },
+  });
   const target =
-    String(formData.get("testTo") ?? "").trim() || session.email;
+    String(formData.get("testTo") ?? "").trim() ||
+    settings?.adminNotifyEmail ||
+    settings?.smtpUser ||
+    session.email;
 
   const res = await sendEmail({
     to: target,
     subject: "Mount Carmel Badminton — Test Email",
-    text: "Your SMTP email configuration is working properly!",
+    text: "Your Gmail SMTP email configuration is working properly!",
   });
 
   if (!res.sent) {

@@ -28,10 +28,14 @@ export async function sendEmail(
   }
 
   try {
+    const port = settings.smtpPort || 587;
+    // Port 465 uses implicit SSL (secure: true); port 587 uses STARTTLS (secure: false)
+    const secure = port === 465;
+
     const transporter = nodemailer.createTransport({
       host: settings.smtpHost,
-      port: settings.smtpPort || 587,
-      secure: settings.smtpSecure,
+      port,
+      secure,
       auth: {
         user: settings.smtpUser,
         pass: settings.smtpPass,
