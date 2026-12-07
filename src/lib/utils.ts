@@ -48,7 +48,7 @@ export function formatDuration(totalMinutes: number): string {
 }
 
 export function getAcademyWhatsAppUrl(customText?: string): string {
-  const raw = process.env.NEXT_PUBLIC_ACADEMY_WHATSAPP || "";
+  const raw = process.env.NEXT_PUBLIC_ACADEMY_WHATSAPP || "9944224472";
   const digits = raw.replace(/\D/g, "").slice(-10);
   const text =
     customText ??
